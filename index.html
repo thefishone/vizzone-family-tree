@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vizzone – Cinaglia – Quaranto Family Tree | Anthony Joseph "Tony" Vizzone</title>
+  <meta name="description" content="Standalone interactive family tree and primary-source genealogy for Anthony Joseph 'Tony' Vizzone (Camden, NJ to Cozumel, Mexico) across the Vizzone, Cinaglia, and Quaranto lines." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a class="brand-title" href="./">Vizzone &ndash; Cinaglia &ndash; Quaranto Family Tree</a>
+        <span class="brand-sub">Anthony Joseph &ldquo;Tony&rdquo; Vizzone &middot; Camden, NJ &rarr; Cozumel, Mexico</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link active" href="./">Interactive Tree</a>
+        <a class="nav-link" href="vizzone-line/">Vizzone Line</a>
+        <a class="nav-link" href="cinaglia-line/">Cinaglia Line</a>
+        <a class="nav-link" href="quaranto-line/">Quaranto &amp; Half-Brother</a>
+        <a class="nav-link" href="report.html">Full Report</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Overview -->
+    <section class="hero">
+      <h1>Anthony Joseph &ldquo;Tony&rdquo; Vizzone &mdash; Family Tree &amp; Branch Breakdown</h1>
+      <p>
+        An independent, rigorously sourced genealogy covering <strong>46 documented individuals across 4 generations</strong>
+        (ca. 1875&ndash;2026), separated cleanly from the Novak and McAllister family trees. Every individual and relationship
+        is tagged by evidence level: primary census/vital records, published obituaries/SSDI, family-confirmed history, or active leads.
+      </p>
+
+      <div class="branch-grid">
+        <a class="branch-card vizzone" href="vizzone-line/">
+          <span class="badge"><span class="dot dot-b-vizzone"></span>Paternal &amp; Cozumel Line</span>
+          <h3>Vizzone Family &amp; Tony&rsquo;s Descendants</h3>
+          <p>Dominick Vizzone (Italy &rarr; Camden barber), Tony &amp; Maria&rsquo;s family in Cozumel (Anthony, Alan, Francesca, Amy), full sister Frances Vizzone, and the 1950 Census household at 812 S. 3rd St.</p>
+          <span class="branch-cta">Explore Vizzone breakdown &rarr;</span>
+        </a>
+
+        <a class="branch-card cinaglia" href="cinaglia-line/">
+          <span class="badge"><span class="dot dot-b-cinaglia"></span>Maternal Line</span>
+          <h3>Cinaglia &amp; Manato Family</h3>
+          <p>Joseph Cinaglia (1884&ndash;1964) &amp; Frances Manato (d. 1931) from Pittsburgh to Camden, and all 5 children: Mafalda, Leo (UFCW Local 56), Howard, Lillian Troto, and Eleanor.</p>
+          <span class="branch-cta">Explore Cinaglia breakdown &rarr;</span>
+        </a>
+
+        <a class="branch-card quaranto" href="quaranto-line/">
+          <span class="badge"><span class="dot dot-b-quaranto"></span>Maternal Remarriage &amp; Half-Brother</span>
+          <h3>Quaranto Family &amp; Half-Brother Lead</h3>
+          <p>Mafalda&rsquo;s Dec 1951 Camden marriage to Patrolman Luigi L. &ldquo;Louis&rdquo; Quaranto (1919&ndash;1988), the Louis A. Quaranto Jr. (b. Apr 1952) match, and the 1940/1950 226 Pine St. family.</p>
+          <span class="branch-cta">Explore Quaranto breakdown &rarr;</span>
+        </a>
+
+        <a class="branch-card immediate" href="report.html">
+          <span class="badge"><span class="dot dot-primary"></span>Archival Evidence &amp; Next Steps</span>
+          <h3>Full Sourced Genealogy Report</h3>
+          <p>Verbatim 1940 &amp; 1950 census transcripts, NJ Marriage &amp; Death Index certificate numbers, ruled-out unrelated families audit, and exact records to order next.</p>
+          <span class="branch-cta">Read full report &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Family Tree Shell -->
+    <section class="tree-shell">
+      <div class="toolbar">
+        <div class="pill-group">
+          <button data-mode="tree" class="btn active mode-btn">Interactive Pedigree</button>
+          <button data-mode="directory" class="btn mode-btn">Directory (46)</button>
+          <button data-mode="timeline" class="btn mode-btn">Timeline</button>
+        </div>
+
+        <div class="pill-group">
+          <button data-branch="all" class="btn active branch-btn">All Branches</button>
+          <button data-branch="immediate" class="btn branch-btn"><span class="dot dot-b-immediate"></span>Tony &amp; Siblings</button>
+          <button data-branch="vizzone" class="btn branch-btn"><span class="dot dot-b-vizzone"></span>Vizzone</button>
+          <button data-branch="cinaglia" class="btn branch-btn"><span class="dot dot-b-cinaglia"></span>Cinaglia</button>
+          <button data-branch="quaranto" class="btn branch-btn"><span class="dot dot-b-quaranto"></span>Quaranto</button>
+        </div>
+
+        <input id="searchInput" class="search-input" type="search" placeholder="Search name, town, year..." aria-label="Search family tree" />
+      </div>
+
+      <!-- Legend + Zoom Row (Tree mode only) -->
+      <div id="treeControls" class="toolbar" style="background: var(--surface); padding: 0.5rem 1rem;">
+        <div class="pill-group" style="font-size: 0.78rem; color: var(--muted);">
+          <span class="badge"><span class="dot dot-primary"></span>Primary Record</span>
+          <span class="badge"><span class="dot dot-obit"></span>Obituary / SSDI</span>
+          <span class="badge"><span class="dot dot-user"></span>User-Confirmed</span>
+          <span class="badge"><span class="dot dot-lead"></span>Strongest Match / Lead</span>
+        </div>
+        <div class="pill-group">
+          <button id="zoomOutBtn" class="btn" title="Zoom out">&minus;</button>
+          <span id="zoomLabel" style="font-size: 0.8rem; font-family: monospace; min-width: 42px; text-align: center;">85%</span>
+          <button id="zoomInBtn" class="btn" title="Zoom in">+</button>
+          <button id="fitBtn" class="btn">Fit All</button>
+          <button id="focusTonyBtn" class="btn btn-primary">Center on Tony</button>
+        </div>
+      </div>
+
+      <!-- MODE 1: TREE + DETAIL SIDEBAR -->
+      <div id="mode-tree" class="tree-layout">
+        <div id="canvasWrapper" class="tree-viewport">
+          <svg id="treeSvg" width="100%" height="100%" style="display:block;"></svg>
+          <div class="tree-hint">Drag to pan &middot; Scroll to zoom &middot; Click any card for sources &amp; notes</div>
+        </div>
+        <aside class="detail-pane" id="detailContent" aria-live="polite"></aside>
+      </div>
+
+      <!-- MODE 2: DIRECTORY -->
+      <div id="mode-directory" class="hidden">
+        <div class="toolbar" style="background: var(--surface);">
+          <span id="dirCount" style="font-size: 0.82rem; color: var(--muted);"></span>
+          <select id="confFilter" class="search-input" style="min-width: 190px;">
+            <option value="all">All Evidence Levels</option>
+            <option value="primary">Primary Archival Record</option>
+            <option value="obit">Obituary / SSDI</option>
+            <option value="user">User-Confirmed</option>
+            <option value="lead">Strongest Match / Lead</option>
+          </select>
+        </div>
+        <div id="directoryGrid" class="dir-grid"></div>
+      </div>
+
+      <!-- MODE 3: TIMELINE -->
+      <div id="mode-timeline" class="hidden" style="padding: 1.25rem;">
+        <h2 style="margin-top:0; font-size: 1.15rem;">Chronological Family Timeline (ca. 1875 &ndash; 2020)</h2>
+        <div id="timelineList" class="timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Vizzone &ndash; Cinaglia &ndash; Quaranto Family Tree &middot; Independent Genealogy Archive</span>
+    <span>Privacy note: Social Security numbers and living persons&rsquo; private contact details are omitted.</span>
+  </footer>
+
+  <script src="assets/tree-data.js"></script>
+  <script>
+    // Theme persistence
+    const themeBtn = document.getElementById('themeToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('vizzone_theme', theme);
+      themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+    setTheme(localStorage.getItem('vizzone_theme') || 'light');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+
+    const byId = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+    const NODE_W = 182, NODE_H = 70;
+    const BRANCH_COLORS = {
+      immediate: 'var(--c-immediate)',
+      vizzone: 'var(--c-vizzone)',
+      cinaglia: 'var(--c-cinaglia)',
+      quaranto: 'var(--c-quaranto)'
+    };
+    const CONF_META = {
+      primary: { label: 'Primary Archival Record', color: 'var(--s-primary)' },
+      obit:    { label: 'Obituary / SSDI', color: 'var(--s-obit)' },
+      user:    { label: 'User-Confirmed', color: 'var(--s-user)' },
+      lead:    { label: 'Strongest Match / Lead', color: 'var(--s-lead)' }
+    };
+
+    let state = {
+      mode: 'tree',
+      branch: 'all',
+      search: '',
+      conf: 'all',
+      selectedId: 'tony_vizzone',
+      zoom: 0.85,
+      panX: 24,
+      panY: 16
+    };
+
+    const svg = document.getElementById('treeSvg');
+    const wrapper = document.getElementById('canvasWrapper');
+    const detailContent = document.getElementById('detailContent');
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function matchesFilters(p) {
+      if (state.branch !== 'all' && p.branch !== state.branch) return false;
+      if (state.mode === 'directory' && state.conf !== 'all' && p.conf !== state.conf) return false;
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        const hay = `${p.name} ${p.dates} ${p.role} ${p.places} ${p.notes}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function branchPageLink(branch) {
+      if (branch === 'vizzone' || branch === 'immediate') return { href: 'vizzone-line/', text: 'Open Vizzone Line page →' };
+      if (branch === 'cinaglia') return { href: 'cinaglia-line/', text: 'Open Cinaglia Line page →' };
+      if (branch === 'quaranto') return { href: 'quaranto-line/', text: 'Open Quaranto Line page →' };
+      return null;
+    }
+
+    function renderDetail(id) {
+      const p = byId[id];
+      if (!p) return;
+      state.selectedId = id;
+      const cm = CONF_META[p.conf];
+      const bColor = BRANCH_COLORS[p.branch];
+      const page = branchPageLink(p.branch);
+
+      const relGroup = (ids, label) => {
+        if (!ids || !ids.length) return '';
+        const btns = ids.map(rid => {
+          const rp = byId[rid];
+          return rp ? `<button class="btn" onclick="selectPerson('${rid}', true)">${escapeHtml(rp.name)}</button>` : '';
+        }).join('');
+        return `<div style="margin-top:0.75rem;"><div style="font-size:0.75rem; font-weight:600; color:var(--muted); margin-bottom:0.35rem;">${label}</div><div class="pill-group">${btns}</div></div>`;
+      };
+
+      detailContent.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.6rem;">
+          <span class="badge"><span class="dot" style="background:${cm.color}"></span>${escapeHtml(cm.label)}</span>
+          <span class="badge" style="text-transform:capitalize;"><span class="dot" style="background:${bColor}"></span>${escapeHtml(p.branch)}</span>
+        </div>
+        <h2 style="margin:0 0 0.2rem; font-size:1.2rem; line-height:1.25;">${escapeHtml(p.name)}</h2>
+        <div style="font-size:0.82rem; color:var(--muted); margin-bottom:0.85rem;">${escapeHtml(p.role)}</div>
+
+        <div style="display:grid; gap:0.5rem; margin-bottom:0.85rem; font-size:0.82rem;">
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.55rem 0.7rem;">
+            <div style="color:var(--muted); font-size:0.74rem;">Lifespan / Dates</div>
+            <div style="font-weight:600;">${escapeHtml(p.dates)}</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.55rem 0.7rem;">
+            <div style="color:var(--muted); font-size:0.74rem;">Places</div>
+            <div style="font-weight:600;">${escapeHtml(p.places)}</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.85rem; line-height:1.55;">
+          <div style="font-size:0.75rem; font-weight:600; color:var(--muted); margin-bottom:0.25rem;">Biographical &amp; Research Notes</div>
+          <p style="margin:0;">${escapeHtml(p.notes)}</p>
+        </div>
+
+        ${relGroup(p.parents, 'Parents')}
+        ${relGroup(p.spouses, 'Spouse(s)')}
+        ${relGroup(p.children, 'Children')}
+
+        <div style="margin-top:0.95rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+          <div style="font-size:0.75rem; font-weight:600; color:var(--muted); margin-bottom:0.35rem;">Sources &amp; Citations</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.8rem; color:var(--muted);">
+            ${p.sources.map(s => `<li style="margin-bottom:0.25rem;">${escapeHtml(s)}</li>`).join('')}
+          </ul>
+          ${page ? `<div style="margin-top:0.75rem;"><a href="${page.href}" style="font-size:0.82rem; font-weight:600;">${page.text}</a></div>` : ''}
+        </div>
+      `;
+      if (state.mode === 'tree') renderTree();
+    }
+
+    window.selectPerson = function(id, switchToTree = false) {
+      if (switchToTree && state.mode !== 'tree') {
+        state.mode = 'tree';
+        renderAll();
+      }
+      renderDetail(id);
+      if (state.mode === 'tree') centerOn(id);
+    };
+
+    function centerOn(id) {
+      const p = byId[id];
+      if (!p) return;
+      const rect = wrapper.getBoundingClientRect();
+      state.panX = rect.width / 2 - (p.x + NODE_W / 2) * state.zoom;
+      state.panY = rect.height / 2 - (p.y + NODE_H / 2) * state.zoom;
+      applyTransform();
+    }
+
+    function fitView() {
+      const list = PEOPLE.filter(matchesFilters);
+      const pts = list.length ? list : PEOPLE;
+      const minX = Math.min(...pts.map(p => p.x)) - 30;
+      const maxX = Math.max(...pts.map(p => p.x + NODE_W)) + 30;
+      const minY = Math.min(...pts.map(p => p.y)) - 30;
+      const maxY = Math.max(...pts.map(p => p.y + NODE_H)) + 30;
+      const rect = wrapper.getBoundingClientRect();
+      const zx = rect.width / (maxX - minX);
+      const zy = rect.height / (maxY - minY);
+      state.zoom = Math.max(0.24, Math.min(1.05, Math.min(zx, zy)));
+      state.panX = (rect.width - (maxX - minX) * state.zoom) / 2 - minX * state.zoom;
+      state.panY = (rect.height - (maxY - minY) * state.zoom) / 2 - minY * state.zoom;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      const vp = document.getElementById('viewportG');
+      if (vp) vp.setAttribute('transform', `translate(${state.panX.toFixed(1)}, ${state.panY.toFixed(1)}) scale(${state.zoom.toFixed(3)})`);
+      document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
+    }
+
+    function renderTree() {
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+      const g = document.createElementNS(ns, 'g');
+      g.id = 'viewportG';
+      svg.appendChild(g);
+
+      const visibleSet = new Set(PEOPLE.filter(matchesFilters).map(p => p.id));
+
+      const genLabels = [
+        { y: 26, text: 'GENERATION 1 · GRANDPARENTS & EARLY LEADS (1870s–1960s)' },
+        { y: 206, text: 'GENERATION 2 · PARENTS, AUNTS & UNCLES (1907–2015)' },
+        { y: 396, text: 'GENERATION 3 · TONY, SIBLINGS, HALF-BROTHER & 1ST COUSINS' },
+        { y: 586, text: 'GENERATION 4 · TONY’S CHILDREN & COUSIN DESCENDANTS' }
+      ];
+      genLabels.forEach(gl => {
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', '20');
+        t.setAttribute('y', gl.y);
+        t.setAttribute('fill', 'var(--muted)');
+        t.setAttribute('font-size', '12');
+        t.setAttribute('font-weight', '600');
+        t.textContent = gl.text;
+        g.appendChild(t);
+      });
+
+      const spousePairs = [
+        ['joseph_cinaglia', 'frances_manato'],
+        ['joseph_quaranto', 'anna_quaranto'],
+        ['dominick_vizzone', 'mafalda_cinaglia'],
+        ['mafalda_cinaglia', 'luigi_quaranto'],
+        ['leo_cinaglia', 'virginia_granato'],
+        ['howard_cinaglia', 'helen_cinaglia'],
+        ['james_quaranto', 'susan_quaranto'],
+        ['margaret_fruggiero', 'tony_fruggiero'],
+        ['nettie_blachniak', 'marion_blachniak'],
+        ['tony_vizzone', 'maria_vizzone']
+      ];
+      spousePairs.forEach(([aId, bId]) => {
+        const a = byId[aId], b = byId[bId];
+        if (!a || !b) return;
+        const dim = !visibleSet.has(aId) && !visibleSet.has(bId);
+        const left = a.x < b.x ? a : b;
+        const right = a.x < b.x ? b : a;
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', left.x + NODE_W);
+        line.setAttribute('y1', left.y + NODE_H / 2);
+        line.setAttribute('x2', right.x);
+        line.setAttribute('y2', right.y + NODE_H / 2);
+        line.setAttribute('stroke', 'var(--primary)');
+        line.setAttribute('stroke-width', '2');
+        if (aId === 'mafalda_cinaglia' && bId === 'luigi_quaranto') line.setAttribute('stroke-dasharray', '5,3');
+        line.setAttribute('opacity', dim ? '0.15' : '0.85');
+        g.appendChild(line);
+      });
+
+      PEOPLE.forEach(child => {
+        if (!child.parents.length) return;
+        const ps = child.parents.map(id => byId[id]).filter(Boolean);
+        if (!ps.length) return;
+        const anchorX = ps.length === 2 ? (ps[0].x + ps[1].x + NODE_W) / 2 : ps[0].x + NODE_W / 2;
+        const anchorY = ps.length === 2 ? ps[0].y + NODE_H / 2 : ps[0].y + NODE_H;
+        const childX = child.x + NODE_W / 2;
+        const childY = child.y;
+        const midY = (anchorY + childY) / 2;
+        const dim = !visibleSet.has(child.id) && !ps.some(p => visibleSet.has(p.id));
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', `M ${anchorX} ${anchorY} L ${anchorX} ${midY} L ${childX} ${midY} L ${childX} ${childY}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', child.conf === 'lead' ? 'var(--s-lead)' : 'var(--border)');
+        path.setAttribute('stroke-width', child.id === 'tony_vizzone' || child.id === 'louis_quaranto_jr' ? '2.2' : '1.5');
+        if (child.conf === 'lead') path.setAttribute('stroke-dasharray', '5,4');
+        path.setAttribute('opacity', dim ? '0.15' : '0.9');
+        g.appendChild(path);
+      });
+
+      // Lead link Mercurio -> Dominick
+      const merc = byId['mercurio_vizzone'], dom = byId['dominick_vizzone'];
+      if (merc && dom) {
+        const dim = !visibleSet.has(merc.id) && !visibleSet.has(dom.id);
+        const path = document.createElementNS(ns, 'path');
+        const x1 = merc.x + NODE_W / 2, y1 = merc.y + NODE_H;
+        const x2 = dom.x + NODE_W / 2, y2 = dom.y;
+        path.setAttribute('d', `M ${x1} ${y1} L ${x1} ${(y1+y2)/2} L ${x2} ${(y1+y2)/2} L ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'var(--s-lead)');
+        path.setAttribute('stroke-width', '1.5');
+        path.setAttribute('stroke-dasharray', '4,4');
+        path.setAttribute('opacity', dim ? '0.15' : '0.8');
+        g.appendChild(path);
+      }
+
+      PEOPLE.forEach(p => {
+        const isMatch = visibleSet.has(p.id);
+        const isSelected = state.selectedId === p.id;
+        const ng = document.createElementNS(ns, 'g');
+        ng.setAttribute('class', 'node-group');
+        ng.setAttribute('transform', `translate(${p.x}, ${p.y})`);
+        ng.setAttribute('opacity', isMatch ? '1' : '0.2');
+        ng.addEventListener('click', e => { e.stopPropagation(); renderDetail(p.id); });
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('class', 'node-card');
+        rect.setAttribute('width', NODE_W);
+        rect.setAttribute('height', NODE_H);
+        rect.setAttribute('rx', '10');
+        rect.setAttribute('fill', 'var(--surface)');
+        rect.setAttribute('stroke', isSelected ? 'var(--primary)' : (p.id === 'tony_vizzone' ? 'var(--c-immediate)' : 'var(--border)'));
+        rect.setAttribute('stroke-width', isSelected ? '2.5' : (p.id === 'tony_vizzone' ? '2' : '1.2'));
+        if (p.conf === 'lead') rect.setAttribute('stroke-dasharray', '4,3');
+        ng.appendChild(rect);
+
+        const bar = document.createElementNS(ns, 'rect');
+        bar.setAttribute('x', '0'); bar.setAttribute('y', '0');
+        bar.setAttribute('width', '5'); bar.setAttribute('height', NODE_H);
+        bar.setAttribute('rx', '2'); bar.setAttribute('fill', BRANCH_COLORS[p.branch]);
+        ng.appendChild(bar);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', NODE_W - 12); dot.setAttribute('cy', 14);
+        dot.setAttribute('r', '4.2'); dot.setAttribute('fill', CONF_META[p.conf].color);
+        ng.appendChild(dot);
+
+        const nameText = document.createElementNS(ns, 'text');
+        nameText.setAttribute('x', '13'); nameText.setAttribute('y', '24');
+        nameText.setAttribute('fill', 'var(--text)');
+        nameText.setAttribute('font-size', '12'); nameText.setAttribute('font-weight', '600');
+        nameText.textContent = p.name.length > 22 ? p.name.slice(0, 21) + '…' : p.name;
+        ng.appendChild(nameText);
+
+        const dateText = document.createElementNS(ns, 'text');
+        dateText.setAttribute('x', '13'); dateText.setAttribute('y', '42');
+        dateText.setAttribute('fill', 'var(--muted)'); dateText.setAttribute('font-size', '11.5');
+        dateText.textContent = p.dates.length > 24 ? p.dates.slice(0, 23) + '…' : p.dates;
+        ng.appendChild(dateText);
+
+        const roleShort = p.shortRole || (p.branch.charAt(0).toUpperCase() + p.branch.slice(1));
+        const roleText = document.createElementNS(ns, 'text');
+        roleText.setAttribute('x', '13'); roleText.setAttribute('y', '59');
+        roleText.setAttribute('fill', 'var(--muted)'); roleText.setAttribute('font-size', '11.5');
+        roleText.textContent = roleShort;
+        ng.appendChild(roleText);
+
+        g.appendChild(ng);
+      });
+      applyTransform();
+    }
+
+    function renderDirectory() {
+      const list = PEOPLE.filter(matchesFilters);
+      document.getElementById('dirCount').textContent = `Showing ${list.length} of ${PEOPLE.length} documented people`;
+      document.getElementById('directoryGrid').innerHTML = list.map(p => {
+        const cm = CONF_META[p.conf];
+        return `
+          <button class="dir-card" onclick="selectPerson('${p.id}', true)">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <strong style="font-size:0.92rem;">${escapeHtml(p.name)}</strong>
+              <span class="dot" style="background:${cm.color}" title="${escapeHtml(cm.label)}"></span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(p.dates)} &middot; ${escapeHtml(p.role)}</div>
+            <div style="font-size:0.76rem; color:var(--muted);">${escapeHtml(p.places)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const list = TIMELINE.filter(ev => state.branch === 'all' || ev.branch === state.branch);
+      document.getElementById('timelineList').innerHTML = list.map(ev => `
+        <div class="timeline-item">
+          <span class="dot" style="background:${BRANCH_COLORS[ev.branch]}"></span>
+          <div class="timeline-year">${escapeHtml(ev.year)}</div>
+          <div style="font-weight:600; font-size:0.92rem;">${escapeHtml(ev.title)}</div>
+          <div style="font-size:0.83rem; color:var(--muted);">${escapeHtml(ev.detail)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+      document.querySelectorAll('.branch-btn').forEach(b => b.classList.toggle('active', b.dataset.branch === state.branch));
+      document.getElementById('treeControls').classList.toggle('hidden', state.mode !== 'tree');
+      document.getElementById('mode-tree').classList.toggle('hidden', state.mode !== 'tree');
+      document.getElementById('mode-directory').classList.toggle('hidden', state.mode !== 'directory');
+      document.getElementById('mode-timeline').classList.toggle('hidden', state.mode !== 'timeline');
+      if (state.mode === 'tree') renderTree();
+      if (state.mode === 'directory') renderDirectory();
+      if (state.mode === 'timeline') renderTimeline();
+    }
+
+    // Pan & Zoom
+    let dragging = false, sx = 0, sy = 0;
+    wrapper.addEventListener('pointerdown', e => {
+      if (e.target.closest('.node-group')) return;
+      dragging = true; sx = e.clientX - state.panX; sy = e.clientY - state.panY;
+      wrapper.classList.add('dragging'); wrapper.setPointerCapture(e.pointerId);
+    });
+    wrapper.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      state.panX = e.clientX - sx; state.panY = e.clientY - sy; applyTransform();
+    });
+    wrapper.addEventListener('pointerup', () => { dragging = false; wrapper.classList.remove('dragging'); });
+    wrapper.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = wrapper.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const oldZ = state.zoom;
+      state.zoom = Math.max(0.24, Math.min(1.8, state.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+      state.panX = mx - (mx - state.panX) * (state.zoom / oldZ);
+      state.panY = my - (my - state.panY) * (state.zoom / oldZ);
+      applyTransform();
+    }, { passive: false });
+
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; renderAll(); }));
+    document.querySelectorAll('.branch-btn').forEach(b => b.addEventListener('click', () => { state.branch = b.dataset.branch; renderAll(); if (state.mode === 'tree') fitView(); }));
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value.trim(); renderAll(); });
+    document.getElementById('confFilter').addEventListener('change', e => { state.conf = e.target.value; renderDirectory(); });
+    document.getElementById('zoomInBtn').addEventListener('click', () => { state.zoom = Math.min(1.8, state.zoom * 1.15); applyTransform(); });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => { state.zoom = Math.max(0.24, state.zoom / 1.15); applyTransform(); });
+    document.getElementById('fitBtn').addEventListener('click', fitView);
+    document.getElementById('focusTonyBtn').addEventListener('click', () => { state.branch = 'all'; state.zoom = 0.9; renderAll(); centerOn('tony_vizzone'); renderDetail('tony_vizzone'); });
+
+    renderDetail('tony_vizzone');
+    renderAll();
+    setTimeout(() => { state.zoom = 0.85; centerOn('mafalda_cinaglia'); }, 40);
+  </script>
+</body>
+</html>
