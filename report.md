@@ -72,10 +72,14 @@
 | **Death** | `QUARANTO, MAFALDA` (age 64; DOB May 17, 1920) | Sep 9, 1984 | Cherry Hill Twp, Camden Co. (`0425`) | `NJ_Death_Index_1984_M-R`, p. 1189, Cert. **`045464`** + SSDI |
 | **Death** | `QUARANTO, LUIGI L` (age 69; DOB May 13, 1919) | Dec 26, 1988 | Died Evesham Twp (`BURL EVEST`); res. Hi-Nella Boro (`CAMD HNELB`) | `NJ_Death_Index_1988_O-S`, p. 961, File **`0065759`** + SSDI |
 | **Death** | `QUARANTO ANNA M` | Oct 1961 | Camden City, Camden Co. (`04171`) | `NJ_Death_Index_1961_N-Z`, File **`44647`** |
+| **Death** | `QUARANTO JAMES A` (Luigi's brother) | Feb 25, 1974 | Died Gloucester Twp; res. Pennsauken Twp | `NJ_Death_Index_1974_P-Z`, p. 0671, File **`12320`** |
 | **Death** | `QUARANTO, MARY` (age 72) | Jul 19, 1979 | Cherry Hill Twp, Camden Co. (`0425`) | `NJ_Death_Index_1979_M-R`, p. 1133, Cert. **`032030`** |
-| **Death** | `QUARANTO, SUSANAH` (age 77; DOB Aug 13, 1917) | Apr 29, 1995 | Died Cherry Hill; res. Audubon Boro (`CAMD AUDUB`) | `NJ_Death_Index_1995_M-S`, File **`00224976`** |
+| **Death** | `QUARANTO, SUSAN M` (age 77; DOB Aug 15, 1917) | Apr 19, 1995 | Died Cherry Hill; res. Audubon Boro (`CAMD AUDUB`) | `NJ_Death_Index_1995_M-S`, p. 960, File **`0024076`** |
 | **Death** | `JOSEPH STEVEN QUARANTO` (age 69; DOB May 6, 1941) | May 29, 2010 | Barrington / Camden Co., NJ | `newjerseydeathindex.com`, File **`20100028085`** + *Courier-Post* obit |
-| **Death** | `JOSEPH CINAGLIA` (age 80; DOB Mar 19, 1884) | Apr 1964 | New Jersey | SSDI (`ancientfaces.com/surname/cinaglia-family-history/458701`) |
+| **Death** | `CINAGLIA JOSEPH` (age 80; DOB Mar 19, 1884) | Apr 1964 | Camden City, Camden Co. (`04171`) | `NJ_Death_Index_1964_A-F`, p. `n171`, File **`16796`** + SSDI |
+| **Marriage** | `LEO CINAGLIA` & `VIRGINIA GRANATO` | 1946 | New Jersey | `NJ_Marriage_Index_Brides_1946_A-K`, p. `n327` |
+| **Marriage** | `STEPHEN R. HAGUE` & `THERESA A. CINAGLIA` | Aug 20, 1988 | Buena Boro, Atlantic Co. | `NJ_Marriage_Index_Grooms_1988_H-O`, p. 397, File **`0036107`** |
+| **Marriage** | `STANLEY A. "SKIP" DELL` & `THERESA A. CINAGLIA` | Jul 4, 1998 | Washington Twp, Gloucester Co. | `NJ_Marriage_Index_Grooms_1998_A-G`, p. 292, File **`19980024359`** |
 | **Death** | `LEO CINAGLIA` (age 91; DOB May 10, 1924, Pittsburgh) | Aug 4, 2015 | Vineland / Minotola, NJ | `newjerseydeathindex.com`, File **`20150043396`** + *Daily Journal* obit |
 | **Death** | `VIRGINIA (GRANATO) CINAGLIA` (age 93; DOB Nov 21, 1921) | Jan 16, 2015 | Vineland / Minotola, NJ | `newjerseydeathindex.com`, File **`20150003516`** |
 | **Death** | `ANTHONY R. CINAGLIA` (age 50; DOB May 20, 1959) | Aug 23, 2009 | Ocean City, NJ | `newjerseydeathindex.com`, File **`20090062011`** |

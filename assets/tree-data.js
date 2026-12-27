@@ -18,7 +18,7 @@ const PEOPLE = [
     places: 'Italy → Pittsburgh, PA (1924) → Camden, NJ (1950)',
     parents: [], spouses: ['frances_manato'], children: ['mafalda_cinaglia', 'leo_cinaglia', 'howard_cinaglia', 'lillian_troto', 'eleanor_cinaglia'],
     notes: 'Immigrated from Italy; naturalized U.S. citizen. Lived in Pittsburgh, PA when son Leo was born (May 1924), later settled in Camden, NJ. Enumerated at age 66 in April 1950 living with daughter Mafalda and son-in-law Dominick Vizzone at 812 S. 3rd St., Camden (recorded as "Cinello, Joseph", separated, unable to work).',
-    sources: ['1950 U.S. Census, Camden City, ED 24-48, Sheet 3, Line 6.', 'SSDI (DOB Mar 19, 1884 – DOD Apr 1964, NJ).', 'Leo Cinaglia Obituary (The Daily Journal, Aug 2015).']
+    sources: ['1950 U.S. Census, Camden City, ED 24-48, Sheet 3, Line 6.', 'NJ Death Index 1964 A–F, p. n171, File No. 16796 (Camden City, Apr 1964) & SSDI (DOB Mar 19, 1884).', 'Leo Cinaglia Obituary (The Daily Journal, Aug 2015).']
   },
   {
     id: 'frances_manato', name: 'Frances (Manato) Cinaglia', dates: '? – 1931',
@@ -153,24 +153,24 @@ const PEOPLE = [
     sources: ['1950 U.S. Census, Camden City, ED 24-43, Sheet 6, Line 9.', 'NJ Death Index 1979 M–R, p. 1133, Cert. No. 032030.']
   },
   {
-    id: 'james_quaranto', name: 'James Quaranto', dates: 'ca. 1915–1916 – ?',
+    id: 'james_quaranto', name: 'James A. Quaranto', dates: 'ca. 1915–1916 – Feb 25, 1974',
     branch: 'quaranto', conf: 'primary', gen: 1, x: 2310, y: 230,
     shortRole: 'Step-Uncle',
     role: 'Brother of Luigi Quaranto (Step-Uncle)',
-    places: '226 Pine St. (1940) → 236 Pine St., Camden (1950)',
+    places: '226 Pine St. (1940) → 236 Pine St., Camden (1950) → Pennsauken, NJ',
     parents: ['joseph_quaranto', 'anna_quaranto'], spouses: ['susan_quaranto'], children: ['ann_cybulski', 'joseph_s_quaranto', 'james_quaranto_jr'],
-    notes: 'Lived with parents at 226 Pine St. in 1940 (age 24, WPA laborer) and next door at 236 Pine St. in 1950 (truck driver, wholesale plumbing).',
-    sources: ['1940 U.S. Census, ED 22-31, Sheet 4A, Line 38.', '1950 U.S. Census, ED 24-43, Sheet 6, Line 18.']
+    notes: 'Lived with parents at 226 Pine St. in 1940 (age 24, WPA laborer) and next door at 236 Pine St. in 1950 (truck driver, wholesale plumbing). Died February 25, 1974 in Gloucester Twp, resident of Pennsauken Twp, Camden Co., NJ.',
+    sources: ['1940 U.S. Census, ED 22-31, Sheet 4A, Line 38.', '1950 U.S. Census, ED 24-43, Sheet 6, Line 18.', 'NJ Death Index 1974 P–Z, p. 0671, File No. 12320.']
   },
   {
-    id: 'susan_quaranto', name: 'Susanah "Susan" Quaranto', dates: 'Aug 13, 1917 – Apr 29, 1995',
+    id: 'susan_quaranto', name: 'Susan M. Quaranto', dates: 'Aug 15, 1917 – Apr 19, 1995',
     branch: 'quaranto', conf: 'primary', gen: 1, x: 2510, y: 230,
     shortRole: 'Wife of James',
-    role: 'Wife of James Quaranto',
+    role: 'Wife of James A. Quaranto',
     places: 'Camden → Audubon / Cherry Hill, NJ',
     parents: [], spouses: ['james_quaranto'], children: ['ann_cybulski', 'joseph_s_quaranto', 'james_quaranto_jr'],
-    notes: 'Daughter of Rose Deraio (b. Italy). Died April 29, 1995, age 77, in Cherry Hill, resident of Audubon Borough.',
-    sources: ['1940 U.S. Census, ED 22-31, Sheet 4A, Line 39.', '1950 U.S. Census, ED 24-43, Sheet 6, Line 19.', 'NJ Death Index 1995 M–S, File No. 00224976.']
+    notes: 'Daughter of Rose Deraio (b. Italy). Died April 19, 1995, age 77, in Cherry Hill, resident of Audubon Borough.',
+    sources: ['1940 U.S. Census, ED 22-31, Sheet 4A, Line 39.', '1950 U.S. Census, ED 24-43, Sheet 6, Line 19.', 'NJ Death Index 1995 M–S, p. 960, File No. 0024076.']
   },
   {
     id: 'margaret_fruggiero', name: 'Margaret (Quaranto) Fruggiero', dates: 'ca. 1917–1918 – ?',
